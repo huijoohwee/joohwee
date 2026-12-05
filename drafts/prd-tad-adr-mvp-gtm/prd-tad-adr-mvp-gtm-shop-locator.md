@@ -366,7 +366,7 @@ The MVP is a mobile-first local web app that:
 
 ## Reference Implementation — Grounding references
 
-- Guideline owner: `huijoohwee.github.io:guidelines/prd-tad-adr-mvp-gtm-guidelines.md`
+- Guideline reference: `agentic-gateway/references#guideline/prd-tad-adr-mvp-gtm`
 - Native lifecycle guidance: `agentic-os:docs/START-WORKFLOW.md`
 - Native lifecycle policy: `agentic-os:docs/adlc-runtime-rules.md`
 - Native runtime SSOT: `agentic-os:guides/SYSTEM-PROMPT-RUNTIME.md`

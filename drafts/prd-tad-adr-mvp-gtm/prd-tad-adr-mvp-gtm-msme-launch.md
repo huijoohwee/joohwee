@@ -26,7 +26,7 @@ agent_id: "kiro"
 guideline_revision: "3.5.1"
 load_policy: "on-demand"
 source_docs:
-  - "huijoohwee.github.io@45b9384c3b3f8994d0ad4325efc1b9b39ab37c38:guidelines/prd-tad-adr-mvp-gtm-guidelines.md"
+  - "agentic-gateway/references#guideline/prd-tad-adr-mvp-gtm"
   - "agentic-os@112a3f12e23b28408e57e7d4d68813bcaa2c157e:guides/prd-tad-adr-mvp-gtm-adlc-assets.md"
   - "agentic-os@112a3f12e23b28408e57e7d4d68813bcaa2c157e:guides/SYSTEM-PROMPT-RUNTIME.md"
   - "agentic-os@112a3f12e23b28408e57e7d4d68813bcaa2c157e:docs/START-WORKFLOW.md"
