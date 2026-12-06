@@ -19,15 +19,25 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: 22
+      - name: Enforce shared owner reuse
+        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@b1c7ec9f31d66d5fe0514c49bdc82a7b179b675e
+        with:
+          baseline: 59344d2583c909b4f1c064fd18a5b35e028bba0d
       - name: Install the exact development toolchain
         run: npm ci --no-audit --no-fund
-      - name: Validate repository profile and release wiring
+      - name: Validate repository profile, release wiring, and authored file budgets
+        env:
+          BUDGET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
         run: |
           node --input-type=module <<'EOF'
+          import { execFileSync } from 'node:child_process';
           import { readFileSync } from 'node:fs';
+          import { extname } from 'node:path';
 
           const profile = JSON.parse(readFileSync('.agentic-os.json', 'utf8'));
           const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
@@ -41,4 +51,34 @@ jobs:
           if (typeof pkg.devDependencies?.['agentic-os'] !== 'string'
             || !pkg.devDependencies['agentic-os'].includes('codeload.github.com/huijoohwee/agentic-os'))
             throw new Error('agentic-os dependency must stay pinned to the GitHub tarball');
+
+          const ARCHIVE_PREFIXES = [
+            'aisg-aiap22/',
+            'guidelines-archive/',
+            'huijoohwee-docs/',
+            'undocumented-draft/history/',
+            'undocumented-draft/moomoo-qoder-challenge-rgkelnyuzbm.qoder.website/',
+          ];
+          const LINE_CHECKED = new Set([
+            '.md', '.mjs', '.js', '.cjs', '.ts', '.tsx', '.json', '.jsonld', '.yml', '.yaml', '.html', '.css', '.sh',
+          ]);
+          const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          const base = process.env.BUDGET_BASE_SHA ?? '';
+          const changed = new Set();
+          if (/^[0-9a-f]{40}$/u.test(base) && !/^0+$/u.test(base)) {
+            const diff = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', '-z', `${base}...HEAD`], { encoding: 'utf8' });
+            for (const file of diff.split('\0').filter(Boolean)) changed.add(file);
+          }
+          const violations = [];
+          for (const file of tracked) {
+            const isArchived = ARCHIVE_PREFIXES.some(prefix => file.startsWith(prefix));
+            if (isArchived && !changed.has(file)) continue;
+            const bytes = readFileSync(file);
+            if (bytes.length >= 500_000) violations.push(`${file}: ${bytes.length} B >= 500000 B`);
+            if (file !== 'package-lock.json' && LINE_CHECKED.has(extname(file))) {
+              const lines = bytes.length === 0 ? 0 : bytes.toString('utf8').split('\n').length - (bytes[bytes.length - 1] === 10 ? 1 : 0);
+              if (lines >= 600) violations.push(`${file}: ${lines}L >= 600L`);
+            }
+          }
+          if (violations.length > 0) throw new Error(`authored file budget exceeded:\n${violations.join('\n')}`);
           EOF
