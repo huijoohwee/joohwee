@@ -1,7 +1,7 @@
 ---
 title: "Native AI Agent Missions — Grounded PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.4.1"
+version: "0.4.2"
 date: "2026-12-16"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -30,22 +30,23 @@ The audit read committed `main` trees only at the revisions below. It did not tr
 
 | Owner | Audited revision | Existing native responsibility | Recommendation |
 |---|---|---|---|
-| `agentic-os` | `73b12f950d30049dc45e0e55cf29cc943ab90246` | Shared agent/runtime contracts, durable orchestration, reviewed tool calling, workflow and team bounds | Reuse its runtime contracts. Do not add a product dashboard or mission store here. Override the team contract's positive default cost ceiling with a hard `$0` policy for this MVP. |
+| `agentic-os` | `5a99e6749fe986cd4574ca9c7123dbcc1b8abc65` | Shared agent/runtime contracts, durable orchestration, reviewed tool calling, workflow and team bounds | Reuse its runtime contracts. Do not add a product dashboard or mission store here. Override the team contract's positive default cost ceiling with a hard `$0` policy for this MVP. |
 | `agentic-gateway` | `d5bf08c7d3dd12fd4a10863eafbfa92a6af91954` | Headless resolver, MCP transports, capability profiles, connector policy and reference browser | Keep optional and headless. Permit only offline or specifically verified `$0`, read-only routes. A catalog, profile or local validation does not prove entitlement, deployment or authority. |
-| `agentic-graph` | `fd515b512de05c18df35e022c0736a467397c161` | Mission UI/workspace, source and browser analysis, graph projection, run-manifest views and local agent-team surface | Make this the sole product shell. Reuse the Agent Mission dashboard and Run Manifest projections; do not introduce another dashboard, mission store or execution route. |
-| `agentic-skills` | `a088ae2dadec1f77b260d27b73e6a29662c42251` | Portable plain-text instructions and exact-digest catalog | Load an exact-revision skill on demand and offline. Skills are advisory; they do not authorize tools, credentials, network, writes, approval or release. |
-| PRD/TAD/ADR guideline owner | `76c69b9c1a522f4e167659282715267579f84973` | Joined planning contract, 360° coverage, source grounding and evidence boundaries | Keep one continuity ID, one document owner, all C01–C16 dispositions, and planned versus observed evidence distinct. |
+| `agentic-graph` | `cf287d86adee96a77c247eae6b044841a49b9e9d` | Mission UI/workspace, bounded source and browser evidence, graph projection, run-manifest views and local agent-team surface | Make this the sole product shell. Reuse the Agent Mission dashboard and Run Manifest projections; do not introduce another dashboard, mission store or execution route. |
+| `agentic-skills` | `d63025ea9c734012bc6240fe0c86376f2177edd7` | Portable plain-text instructions and exact-digest catalog | Load an exact-revision skill on demand and offline. Skills are advisory; they do not authorize tools, credentials, network, writes, approval or release. |
+| PRD/TAD/ADR guideline owner | `915ac08c0b0239d60af8f15cb46a3e9aff37fd88` | Joined planning contract, 360° coverage, source grounding and evidence boundaries | Keep one continuity ID, one document owner, all C01–C16 dispositions, and planned versus observed evidence distinct. |
 
 ### Findings and limits
 
 1. Graph already contains `AgentMissionDashboardView.tsx`, `AgenticOsMissionControl.tsx`, mission source/workspace projections and a Run Manifest view/schema. Reuse those owners for the manifest dashboard and mission state.
-2. Graph's `agent_graph` MCP surface already provides `parser_generate`, `ingest`, `query` and `explain_edge`. Its current binary lane extracts bounded metadata; it is not a general decompiler.
+2. Graph's `agent_graph` MCP surface already provides `parser_generate`, `ingest`, `query` and `explain_edge`. The native binary parser reads bounded metadata for ELF, thin Mach-O, PE, WebAssembly v1 and ar archives; its 8 MiB input cap and format-specific record bounds are declared in `native-binary-contract.mjs`. It does not execute, emulate, disassemble or decompile binaries. Keep the current parser below the repository's 600-line file cap when extending it.
 3. Graph's local team runtime is marked `runtime-ready-dev-local-model-configuration-required`. The operator must select a local model; remote-worker parity is not implemented. Its documented invocation is `/agent.team #role-based-agent-team @agent-team`. Preserve the existing review gates, mission binding and replay fencing.
 4. Graph's source index documents ceilings of 20,000 files, 3,000,000 bytes per file, 100,000,000 aggregate bytes, 60 seconds, and a 450,000-byte projection. These are implementation ceilings, not recommended MVP targets. The MVP should accept a smaller operator-selected slice and reject overflow visibly.
 5. The Gateway describes offline and `$0` routes, alongside capabilities that are not eligible for this MVP. It also says its Cloudflare Worker deployment is blocked/unverified pending billing and hard-cap evidence. Do not claim hosted or live-provider proof.
 6. The OS team contract has a default `maxCostUsd: 5`. The product must set an explicit zero ceiling and fail before model or provider access when cost cannot be established. Local model configuration alone does not prove quality or full product readiness.
 7. Skills have no execution authority. A catalog entry does not mean a consumer has adopted or pinned it.
 8. Graph WebMCP exposes a mission scope containing `run.start`, `run.status`, `run.cancel`, `run.retry`, `run.query`, `run.trace`, `run.evaluate` and `run.compare`. Reuse the existing scope and apply its current grants and review rules; do not describe it as a new or universally available API.
+9. The current Graph workspace includes exact-hash source map/search/read controls and a downloadable software-forensics dossier. These are source capabilities, not proof that a mission report reopens through the existing Agent Mission manifest workspace.
 
 ## PRD
 
@@ -230,7 +231,7 @@ The coverage below is a planning disposition, not proof that a domain has been v
 | C11 Organization and obligations | Deferred | No entity, jurisdiction, customer-data or contract determination | Product owner: obtain relevant legal/privacy review before customer source intake |
 | C12 Financial viability | Deferred | `$0` product constraint and `$1` test only; no cost/revenue model | Product owner: ledger actual time, infrastructure and support cost before scaling |
 | C13 Capital and milestones | Covered | Bootstrap; no funding or paid infrastructure required by the planned core | Product owner: revisit only if a verified free path cannot support validated demand |
-| C14 ADLC execution | Covered as boundary | START/END, source integration, canonical sync, release and deploy are distinct; this plan claims no implementation or deployment receipt | Product owner: bind exact source, head and required checks before promotion |
+| C14 ADLC execution | Covered as boundary | Graph source integration and this PRD's earlier merge are recorded below; the refreshed team-profile candidate remains open; deployment is separate and unclaimed | Product owner: bind the exact candidate and required checks before promotion |
 | C15 Audience projections | N/A | No pitch deck, business plan or financial model is requested | Reopen only when a specific audience projection is authorized |
 | C16 Learning and next increment | Covered | 14-day paid/retention thresholds and stop conditions above | Product owner: compare actual to target and record the next decision |
 
@@ -239,21 +240,23 @@ The coverage below is a planning disposition, not proof that a domain has been v
 | Claim | Status |
 |---|---|
 | Native owners and reusable surfaces | Grounded in committed source revisions listed above |
-| Existing Agent Mission dashboard reuse | Existing owner is selected; its source-evidence workspace changes remain in open Graph PR #1643, so integrated acceptance is unproven |
-| Deterministic local analysis | Existing Graph capability; joined product acceptance not verified here |
-| Optional local agent-team runtime | Graph canonical is still `team.collaborative-intelligence@1.0.0`; candidate PR #2318 proposes `1.0.1` with 8,000 tokens and `$0`. `docs-contract` passed; `Integration Gate` was running at the time recorded below. No model execution or quality proof was run. |
+| Existing Agent Mission dashboard reuse | `AgentMissionDashboardView` and its workspace projections are integrated on Graph main through PR #1646; source integration is present, while rendered VCC-AI-03 proof was not captured |
+| Deterministic local analysis | Graph has bounded indexing, exact-hash source context, native metadata parsing and dossier export; no run receipt proves a reopenable report in the existing Agent Mission workspace, so VCC-AI-01 remains incomplete |
+| Optional local agent-team runtime | Graph main remains `team.collaborative-intelligence@1.0.0`. PR #2318 updates a candidate to `1.0.1`, 8,000 tokens, `$0`, and the existing 180,000 ms cap. On refreshed head `da15e504a51db03c3076000ebcc485e004c0d0af`, `docs-contract` and `Integration Gate` passed in run `49769057298`; `refresh-base-adapter` was skipped. The candidate still needs exact-head approval. No model execution or quality proof was run. |
 | Gateway eligibility | Route-specific; no blanket free or hosted claim |
 | Skills adoption | Catalog exists; this consumer's integration is not claimed |
 | End-to-end product, user value and TTV | Undocumented/unmeasured |
 | Demand, revenue and first-dollar result | Unvalidated hypothesis |
 | Production/browser/device proof and deployment | Not supplied by this audit |
-| Source integration / protected release | Not asserted by this plan; require exact candidate and separate release receipts |
+| Source integration / protected release | Graph PR #1646 and Joohwee PR #65 are merged; Graph PR #2318 remains unmerged pending fresh checks and exact-head approval; no deployment is claimed |
 
-### Implementation candidates — 2026-12-16
+### Implementation and handoff — 2026-12-16
 
-- Graph PR [#2318](https://github.com/huijoohwee/agentic-graph/pull/2318) updates the existing team profile and owner docs at head `cbbbfbe4f77cfa256fab522266fd8f945688b5e9`, based on `91a2be979f437def73c5520019f8e81a796306d2`. The profile is revision `1.0.1`, sets `maxTokens: 8000` and `maxCostUsd: 0`, and preserves the stricter `maxRunTimeMs: 180000`. It remains an unmerged review candidate.
-- Graph PR [#1643](https://github.com/huijoohwee/agentic-graph/pull/1643) remains open at head `10a9322b6438d424e0e69fdcdda27ea83e8c890b` and overlaps the source-evidence workspace and existing mission-dashboard files. VCC-AI-01 and VCC-AI-03 are not evidenced on the protected Graph baseline; do not duplicate its reserved scope without an owner handoff.
-- At the 2026-12-16 09:16 UTC inspection, PR #2318 had a passing `docs-contract` check and an `Integration Gate` still in progress. No source integration, model execution, mobile/offline acceptance, customer validation, deployment, or production evidence is claimed. Keep local readiness at `spec-complete` and delivered readiness `undocumented` until candidates pass their gates and remaining VCCs have evidence.
+- Graph PR [#1646](https://github.com/huijoohwee/agentic-graph/pull/1646) merged source-evidence workspace and mission-dashboard changes at head `30c0bffc38ecb3e3759d607537c41ea092ad6dac`, merge commit `ce4da7e655b25e00170cd1bcf54e1fec3f9e9961`. That merge commit is an ancestor of audited Graph main `cf287d86adee96a77c247eae6b044841a49b9e9d`.
+- Graph PR [#1643](https://github.com/huijoohwee/agentic-graph/pull/1643) remains open at exact head `10a9322b6438d424e0e69fdcdda27ea83e8c890b`, with GitHub reporting a conflict against current main. The requested handoff was recorded on [the PR](https://github.com/huijoohwee/agentic-graph/pull/1643#issuecomment-7766707727); its owner should disposition only unique remaining changes. Do not transplant its already-merged implementation.
+- Graph PR [#2318](https://github.com/huijoohwee/agentic-graph/pull/2318) updates the existing team profile and owner docs at refreshed head `da15e504a51db03c3076000ebcc485e004c0d0af`, based on `cf287d86adee96a77c247eae6b044841a49b9e9d`. It sets `maxTokens: 8000`, `maxCostUsd: 0`, and retains `maxRunTimeMs: 180000`. `docs-contract` and `Integration Gate` passed on this head in run `49769057298`; `refresh-base-adapter` was skipped. A Security Review of prior head `cbbbfbe4f77cfa256fab522266fd8f945688b5e9` found no issues; that review does not claim a fresh review of the refreshed head. Merge still requires exact-head approval.
+- Joohwee PR [#65](https://github.com/huijoohwee/joohwee/pull/65) merged this PRD's v0.4.1 at head `c32129e4b7cca9fe9836133700fd0965c5d3bfe0`, merge commit `0a683046303707bb10eaee93c67c711dd97af566`; protected push check `49765604450` passed. This v0.4.2 update is a new candidate and has no merge or release receipt yet.
+- No model execution, reopenable-report acceptance, rendered mobile/offline proof, customer validation, deployment, or production evidence is claimed. Keep local readiness `spec-complete` and delivered readiness `undocumented` until each remaining criterion has current evidence.
 
 ## Execution bounds and handoff
 
@@ -263,13 +266,13 @@ This plan records product intent and proposed acceptance criteria. It does not g
 
 ## Source register
 
-Target baseline: `joohwee` canonical `8f6b2b3bd0f95e65e74c4e06aebfffffa7f4682f`; the requested draft was untracked at audit time (20,837 bytes, 346 lines). This records the observed baseline, not a merge or release receipt.
+Target baseline at refresh start: `joohwee` canonical `0a683046303707bb10eaee93c67c711dd97af566`, where PR #65 made v0.4.1 tracked. That baseline draft measured 28,065 bytes and 276 lines; this v0.4.2 refresh is a new candidate, not a merge or release receipt.
 
 Native source paths read at the revisions in the owner audit:
 
 - OS: `docs/START-WORKFLOW.md`, `docs/adlc-runtime-rules.md`, `docs/RELEASE-WORKFLOW.md`, `guides/SYSTEM-PROMPT-RUNTIME.md`, `runtime/agents/README.md`, `runtime/agents/docs/AGENT-TEAM.md`, `runtime/agents/docs/FUNCTION-CALLING.md`, `runtime/agents/docs/AGENT-SWARM.md`.
 - Gateway: `README.md`, `docs/prd-tad-adr-mvp-gtm-agentic-gateway.md`, `mcp/*`, `connectors/*`, `provider-profiles.mjs`.
-- Graph: `docs/documents/prd-tad-adr-mvp-gtm-agentic-graph-reverse-engineering-surface.md`, `docs/agent-team-runtime.md`, `mcp/agent-graph/runtime.mjs`, `mcp/agent-graph/workspace-codebase-indexing.mjs`, `mcp/agent-team-runtime.js`, `canvas/src/features/agent-ready/AgentMissionDashboardView.tsx`, `AgenticOsMissionControl.tsx`, `agentMissionSourceFiles.tsx`, `agentMissionWorkspace.ts`, `useAgentMissionCodebaseIndex.ts`, `web/src/lib/run-manifest-view.js`, `contracts/run-manifest.schema.js`, `canvas/src/features/agent-ready/webMcpToolExposure.mjs`.
+- Graph: `docs/documents/prd-tad-adr-mvp-gtm-agentic-graph-reverse-engineering-surface.md`, `docs/workspace-seeds/agentic-reverse-engineering-demo.md`, `docs/agent-team-runtime.md`, `mcp/agent-graph/runtime.mjs`, `mcp/agent-graph/workspace-codebase-indexing.mjs`, `mcp/agent-graph/native-binary-contract.mjs`, `mcp/agent-graph/native-binary-parser.mjs`, `mcp/agent-team-runtime.js`, `canvas/src/features/agent-ready/AgentMissionDashboardView.tsx`, `canvas/src/features/agent-ready/AgenticOsMissionControl.tsx`, `canvas/src/features/agent-ready/agentMissionSourceFiles.tsx`, `canvas/src/features/agent-ready/agentMissionWorkspace.ts`, `canvas/src/features/observability-workspace/ObservabilityWorkspace.tsx`, `canvas/src/features/agent-ready/useAgentMissionCodebaseIndex.ts`, `web/src/lib/run-manifest-view.js`, `contracts/run-manifest.schema.js`, `canvas/src/features/agent-ready/webMcpToolExposure.mjs`.
 - Skills: `README.md`, `catalog/skills.json`.
 - Planning guideline: `guidelines/prd-tad-adr-mvp-gtm-guidelines.md`.
 
