@@ -1,7 +1,7 @@
 ---
 title: "Native AI Agent Missions — Grounded PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.4.0"
+version: "0.4.1"
 date: "2026-12-16"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -239,15 +239,21 @@ The coverage below is a planning disposition, not proof that a domain has been v
 | Claim | Status |
 |---|---|
 | Native owners and reusable surfaces | Grounded in committed source revisions listed above |
-| Existing Agent Mission dashboard reuse | Grounded; no new dashboard proposed |
+| Existing Agent Mission dashboard reuse | Existing owner is selected; its source-evidence workspace changes remain in open Graph PR #1643, so integrated acceptance is unproven |
 | Deterministic local analysis | Existing Graph capability; joined product acceptance not verified here |
-| Optional local agent-team runtime | Dev/local model-configuration required; zero-cost product gate remains to be proven |
+| Optional local agent-team runtime | Graph canonical is still `team.collaborative-intelligence@1.0.0`; candidate PR #2318 proposes `1.0.1` with 8,000 tokens and `$0`. `docs-contract` passed; `Integration Gate` was running at the time recorded below. No model execution or quality proof was run. |
 | Gateway eligibility | Route-specific; no blanket free or hosted claim |
 | Skills adoption | Catalog exists; this consumer's integration is not claimed |
 | End-to-end product, user value and TTV | Undocumented/unmeasured |
 | Demand, revenue and first-dollar result | Unvalidated hypothesis |
 | Production/browser/device proof and deployment | Not supplied by this audit |
 | Source integration / protected release | Not asserted by this plan; require exact candidate and separate release receipts |
+
+### Implementation candidates — 2026-12-16
+
+- Graph PR [#2318](https://github.com/huijoohwee/agentic-graph/pull/2318) updates the existing team profile and owner docs at head `cbbbfbe4f77cfa256fab522266fd8f945688b5e9`, based on `91a2be979f437def73c5520019f8e81a796306d2`. The profile is revision `1.0.1`, sets `maxTokens: 8000` and `maxCostUsd: 0`, and preserves the stricter `maxRunTimeMs: 180000`. It remains an unmerged review candidate.
+- Graph PR [#1643](https://github.com/huijoohwee/agentic-graph/pull/1643) remains open at head `10a9322b6438d424e0e69fdcdda27ea83e8c890b` and overlaps the source-evidence workspace and existing mission-dashboard files. VCC-AI-01 and VCC-AI-03 are not evidenced on the protected Graph baseline; do not duplicate its reserved scope without an owner handoff.
+- At the 2026-12-16 09:16 UTC inspection, PR #2318 had a passing `docs-contract` check and an `Integration Gate` still in progress. No source integration, model execution, mobile/offline acceptance, customer validation, deployment, or production evidence is claimed. Keep local readiness at `spec-complete` and delivered readiness `undocumented` until candidates pass their gates and remaining VCCs have evidence.
 
 ## Execution bounds and handoff
 
