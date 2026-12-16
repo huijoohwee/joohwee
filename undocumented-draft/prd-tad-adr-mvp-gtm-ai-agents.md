@@ -1,7 +1,7 @@
 ---
 title: "Native AI Agent Missions — Grounded PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.4.2"
+version: "0.4.3"
 date: "2026-12-16"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -32,7 +32,7 @@ The audit read committed `main` trees only at the revisions below. It did not tr
 |---|---|---|---|
 | `agentic-os` | `5a99e6749fe986cd4574ca9c7123dbcc1b8abc65` | Shared agent/runtime contracts, durable orchestration, reviewed tool calling, workflow and team bounds | Reuse its runtime contracts. Do not add a product dashboard or mission store here. Override the team contract's positive default cost ceiling with a hard `$0` policy for this MVP. |
 | `agentic-gateway` | `d5bf08c7d3dd12fd4a10863eafbfa92a6af91954` | Headless resolver, MCP transports, capability profiles, connector policy and reference browser | Keep optional and headless. Permit only offline or specifically verified `$0`, read-only routes. A catalog, profile or local validation does not prove entitlement, deployment or authority. |
-| `agentic-graph` | `cf287d86adee96a77c247eae6b044841a49b9e9d` | Mission UI/workspace, bounded source and browser evidence, graph projection, run-manifest views and local agent-team surface | Make this the sole product shell. Reuse the Agent Mission dashboard and Run Manifest projections; do not introduce another dashboard, mission store or execution route. |
+| `agentic-graph` | `e3d2ba153684d3321d1b0a67aede0c2ae6273330` | Mission UI/workspace, bounded source and browser evidence, graph projection, run-manifest views and local agent-team surface | Make this the sole product shell. Reuse the Agent Mission dashboard and Run Manifest projections; do not introduce another dashboard, mission store or execution route. |
 | `agentic-skills` | `d63025ea9c734012bc6240fe0c86376f2177edd7` | Portable plain-text instructions and exact-digest catalog | Load an exact-revision skill on demand and offline. Skills are advisory; they do not authorize tools, credentials, network, writes, approval or release. |
 | PRD/TAD/ADR guideline owner | `915ac08c0b0239d60af8f15cb46a3e9aff37fd88` | Joined planning contract, 360° coverage, source grounding and evidence boundaries | Keep one continuity ID, one document owner, all C01–C16 dispositions, and planned versus observed evidence distinct. |
 
@@ -242,20 +242,20 @@ The coverage below is a planning disposition, not proof that a domain has been v
 | Native owners and reusable surfaces | Grounded in committed source revisions listed above |
 | Existing Agent Mission dashboard reuse | `AgentMissionDashboardView` and its workspace projections are integrated on Graph main through PR #1646; source integration is present, while rendered VCC-AI-03 proof was not captured |
 | Deterministic local analysis | Graph has bounded indexing, exact-hash source context, native metadata parsing and dossier export; no run receipt proves a reopenable report in the existing Agent Mission workspace, so VCC-AI-01 remains incomplete |
-| Optional local agent-team runtime | Graph main remains `team.collaborative-intelligence@1.0.0`. PR #2318 updates a candidate to `1.0.1`, 8,000 tokens, `$0`, and the existing 180,000 ms cap. On refreshed head `da15e504a51db03c3076000ebcc485e004c0d0af`, `docs-contract` and `Integration Gate` passed in run `49769057298`; `refresh-base-adapter` was skipped. The candidate still needs exact-head approval. No model execution or quality proof was run. |
+| Optional local agent-team runtime | Graph main contains `team.collaborative-intelligence@1.0.1` with an 8,000-token, `$0` ceiling and the existing 180,000 ms run-time limit. PR #2318 merged exact approved head `da15e504a51db03c3076000ebcc485e004c0d0af` as `e3d2ba153684d3321d1b0a67aede0c2ae6273330`. Its `docs-contract` and `Integration Gate` checks passed in run `49769057298`; `refresh-base-adapter` was skipped. Protected push Integration run `49773252477` passed. Graph `turn:end` then produced local Dev readiness at `e3d2ba1`, after pinned Agentic OS CI run `49775198391` passed. Native END completed merge, sync, and recoverable cleanup; plan `896621ae1ed934696885a50c61e843b0ac789bb9911f844a8fd97b27b908571f` retained the branch and Git objects (`bytesDeleted:false`). Delivery remains pending; no deployment, model execution, or quality proof is claimed. The Security Review covered prior head `cbbbfbe4f77cfa256fab522266fd8f945688b5e9`, not the merged head. |
 | Gateway eligibility | Route-specific; no blanket free or hosted claim |
 | Skills adoption | Catalog exists; this consumer's integration is not claimed |
 | End-to-end product, user value and TTV | Undocumented/unmeasured |
 | Demand, revenue and first-dollar result | Unvalidated hypothesis |
 | Production/browser/device proof and deployment | Not supplied by this audit |
-| Source integration / protected release | Graph PR #1646 and Joohwee PR #65 are merged; Graph PR #2318 remains unmerged pending fresh checks and exact-head approval; no deployment is claimed |
+| Source integration / protected release | Graph PRs #1646 and #2318 and Joohwee PRs #65 and #66 are merged at the recorded heads, and their protected push checks passed. Graph local Dev readiness and recoverable cleanup are complete; delivered readiness remains `undocumented` and deployment is not claimed. |
 
 ### Implementation and handoff — 2026-12-16
 
 - Graph PR [#1646](https://github.com/huijoohwee/agentic-graph/pull/1646) merged source-evidence workspace and mission-dashboard changes at head `30c0bffc38ecb3e3759d607537c41ea092ad6dac`, merge commit `ce4da7e655b25e00170cd1bcf54e1fec3f9e9961`. That merge commit is an ancestor of audited Graph main `cf287d86adee96a77c247eae6b044841a49b9e9d`.
 - Graph PR [#1643](https://github.com/huijoohwee/agentic-graph/pull/1643) remains open at exact head `10a9322b6438d424e0e69fdcdda27ea83e8c890b`, with GitHub reporting a conflict against current main. The requested handoff was recorded on [the PR](https://github.com/huijoohwee/agentic-graph/pull/1643#issuecomment-7766707727); its owner should disposition only unique remaining changes. Do not transplant its already-merged implementation.
-- Graph PR [#2318](https://github.com/huijoohwee/agentic-graph/pull/2318) updates the existing team profile and owner docs at refreshed head `da15e504a51db03c3076000ebcc485e004c0d0af`, based on `cf287d86adee96a77c247eae6b044841a49b9e9d`. It sets `maxTokens: 8000`, `maxCostUsd: 0`, and retains `maxRunTimeMs: 180000`. `docs-contract` and `Integration Gate` passed on this head in run `49769057298`; `refresh-base-adapter` was skipped. A Security Review of prior head `cbbbfbe4f77cfa256fab522266fd8f945688b5e9` found no issues; that review does not claim a fresh review of the refreshed head. Merge still requires exact-head approval.
-- Joohwee PR [#65](https://github.com/huijoohwee/joohwee/pull/65) merged this PRD's v0.4.1 at head `c32129e4b7cca9fe9836133700fd0965c5d3bfe0`, merge commit `0a683046303707bb10eaee93c67c711dd97af566`; protected push check `49765604450` passed. This v0.4.2 update is a new candidate and has no merge or release receipt yet.
+- Graph PR [#2318](https://github.com/huijoohwee/agentic-graph/pull/2318) updated the existing team profile and owner docs at refreshed head `da15e504a51db03c3076000ebcc485e004c0d0af`, based on `cf287d86adee96a77c247eae6b044841a49b9e9d`, and merged as `e3d2ba153684d3321d1b0a67aede0c2ae6273330`. It sets `maxTokens: 8000`, `maxCostUsd: 0`, and retains `maxRunTimeMs: 180000`. `docs-contract` and `Integration Gate` passed on the PR head in run `49769057298`; `refresh-base-adapter` was skipped. The exact refreshed head was approved for merge, and protected push Integration run `49773252477` passed. After pinned Agentic OS CI run `49775198391` passed, Graph `turn:end` produced local Dev readiness at `e3d2ba1`; native END completed merge, sync, and recoverable cleanup with plan `896621ae1ed934696885a50c61e843b0ac789bb9911f844a8fd97b27b908571f` (`bytesDeleted:false`, branch and Git objects retained). Delivery remains pending and no deployment is claimed. The Security Review result belongs to prior head `cbbbfbe4f77cfa256fab522266fd8f945688b5e9` and is not represented as a fresh review of `da15e504`.
+- Joohwee PR [#65](https://github.com/huijoohwee/joohwee/pull/65) merged v0.4.1 at head `c32129e4b7cca9fe9836133700fd0965c5d3bfe0`, merge commit `0a683046303707bb10eaee93c67c711dd97af566`; protected push check `49765604450` passed. Joohwee PR [#66](https://github.com/huijoohwee/joohwee/pull/66) merged v0.4.2 at head `c54efa998da2e60649c7151e6c05eb2a5e06ace8`, merge commit `ff6a494e4cccdb92402e469c733d5be91979ef0a`; protected push Integration run `49773577831` passed.
 - No model execution, reopenable-report acceptance, rendered mobile/offline proof, customer validation, deployment, or production evidence is claimed. Keep local readiness `spec-complete` and delivered readiness `undocumented` until each remaining criterion has current evidence.
 
 ## Execution bounds and handoff
@@ -266,7 +266,7 @@ This plan records product intent and proposed acceptance criteria. It does not g
 
 ## Source register
 
-Target baseline at refresh start: `joohwee` canonical `0a683046303707bb10eaee93c67c711dd97af566`, where PR #65 made v0.4.1 tracked. That baseline draft measured 28,065 bytes and 276 lines; this v0.4.2 refresh is a new candidate, not a merge or release receipt.
+Target baseline at this refresh start: `joohwee` canonical `ff6a494e4cccdb92402e469c733d5be91979ef0a`, where PR #66 made v0.4.2 tracked. That baseline draft measured 30,286 bytes and 279 lines. This v0.4.3 correction records the post-merge evidence and does not change product readiness.
 
 Native source paths read at the revisions in the owner audit:
 
