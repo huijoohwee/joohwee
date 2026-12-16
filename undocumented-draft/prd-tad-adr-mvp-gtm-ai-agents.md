@@ -1,7 +1,7 @@
 ---
 title: "Native AI Agent Missions — Grounded PRD, TAD, ADR, MVP & GTM"
 doc_type: "PRD-TAD-ADR-MVP-GTM"
-version: "0.4.3"
+version: "0.4.4"
 date: "2026-12-16"
 lang: "en-US"
 frontmatter_contract: "required"
@@ -30,7 +30,7 @@ The audit read committed `main` trees only at the revisions below. It did not tr
 
 | Owner | Audited revision | Existing native responsibility | Recommendation |
 |---|---|---|---|
-| `agentic-os` | `5a99e6749fe986cd4574ca9c7123dbcc1b8abc65` | Shared agent/runtime contracts, durable orchestration, reviewed tool calling, workflow and team bounds | Reuse its runtime contracts. Do not add a product dashboard or mission store here. Override the team contract's positive default cost ceiling with a hard `$0` policy for this MVP. |
+| `agentic-os` | `97d5a811b67a9d43cb6b6267ebe8ae9c9040296e` | Shared agent/runtime contracts, durable orchestration, reviewed tool calling, workflow/team bounds, and exact transition-target policy | Reuse its runtime contracts. Do not add a product dashboard or mission store here. Override the team contract's positive default cost ceiling with a hard `$0` policy for this MVP. Transition-target selection does not replace exact operation evidence or approval. |
 | `agentic-gateway` | `d5bf08c7d3dd12fd4a10863eafbfa92a6af91954` | Headless resolver, MCP transports, capability profiles, connector policy and reference browser | Keep optional and headless. Permit only offline or specifically verified `$0`, read-only routes. A catalog, profile or local validation does not prove entitlement, deployment or authority. |
 | `agentic-graph` | `e3d2ba153684d3321d1b0a67aede0c2ae6273330` | Mission UI/workspace, bounded source and browser evidence, graph projection, run-manifest views and local agent-team surface | Make this the sole product shell. Reuse the Agent Mission dashboard and Run Manifest projections; do not introduce another dashboard, mission store or execution route. |
 | `agentic-skills` | `d63025ea9c734012bc6240fe0c86376f2177edd7` | Portable plain-text instructions and exact-digest catalog | Load an exact-revision skill on demand and offline. Skills are advisory; they do not authorize tools, credentials, network, writes, approval or release. |
@@ -47,6 +47,7 @@ The audit read committed `main` trees only at the revisions below. It did not tr
 7. Skills have no execution authority. A catalog entry does not mean a consumer has adopted or pinned it.
 8. Graph WebMCP exposes a mission scope containing `run.start`, `run.status`, `run.cancel`, `run.retry`, `run.query`, `run.trace`, `run.evaluate` and `run.compare`. Reuse the existing scope and apply its current grants and review rules; do not describe it as a new or universally available API.
 9. The current Graph workspace includes exact-hash source map/search/read controls and a downloadable software-forensics dossier. These are source capabilities, not proof that a mission report reopens through the existing Agent Mission manifest workspace.
+10. Current Agentic OS main includes PR #911's exact `agentic-skills` transition target in its existing authenticated policy. This is lifecycle target selection, not a new product runtime or authority for agent missions.
 
 ## PRD
 
@@ -252,7 +253,7 @@ The coverage below is a planning disposition, not proof that a domain has been v
 
 ### Implementation and handoff — 2026-12-16
 
-- Graph PR [#1646](https://github.com/huijoohwee/agentic-graph/pull/1646) merged source-evidence workspace and mission-dashboard changes at head `30c0bffc38ecb3e3759d607537c41ea092ad6dac`, merge commit `ce4da7e655b25e00170cd1bcf54e1fec3f9e9961`. That merge commit is an ancestor of audited Graph main `cf287d86adee96a77c247eae6b044841a49b9e9d`.
+- Graph PR [#1646](https://github.com/huijoohwee/agentic-graph/pull/1646) merged source-evidence workspace and mission-dashboard changes at head `30c0bffc38ecb3e3759d607537c41ea092ad6dac`, merge commit `ce4da7e655b25e00170cd1bcf54e1fec3f9e9961`. That merge commit is an ancestor of audited Graph main `e3d2ba153684d3321d1b0a67aede0c2ae6273330`.
 - Graph PR [#1643](https://github.com/huijoohwee/agentic-graph/pull/1643) remains open at exact head `10a9322b6438d424e0e69fdcdda27ea83e8c890b`, with GitHub reporting a conflict against current main. The requested handoff was recorded on [the PR](https://github.com/huijoohwee/agentic-graph/pull/1643#issuecomment-7766707727); its owner should disposition only unique remaining changes. Do not transplant its already-merged implementation.
 - Graph PR [#2318](https://github.com/huijoohwee/agentic-graph/pull/2318) updated the existing team profile and owner docs at refreshed head `da15e504a51db03c3076000ebcc485e004c0d0af`, based on `cf287d86adee96a77c247eae6b044841a49b9e9d`, and merged as `e3d2ba153684d3321d1b0a67aede0c2ae6273330`. It sets `maxTokens: 8000`, `maxCostUsd: 0`, and retains `maxRunTimeMs: 180000`. `docs-contract` and `Integration Gate` passed on the PR head in run `49769057298`; `refresh-base-adapter` was skipped. The exact refreshed head was approved for merge, and protected push Integration run `49773252477` passed. After pinned Agentic OS CI run `49775198391` passed, Graph `turn:end` produced local Dev readiness at `e3d2ba1`; native END completed merge, sync, and recoverable cleanup with plan `896621ae1ed934696885a50c61e843b0ac789bb9911f844a8fd97b27b908571f` (`bytesDeleted:false`, branch and Git objects retained). Delivery remains pending and no deployment is claimed. The Security Review result belongs to prior head `cbbbfbe4f77cfa256fab522266fd8f945688b5e9` and is not represented as a fresh review of `da15e504`.
 - Joohwee PR [#65](https://github.com/huijoohwee/joohwee/pull/65) merged v0.4.1 at head `c32129e4b7cca9fe9836133700fd0965c5d3bfe0`, merge commit `0a683046303707bb10eaee93c67c711dd97af566`; protected push check `49765604450` passed. Joohwee PR [#66](https://github.com/huijoohwee/joohwee/pull/66) merged v0.4.2 at head `c54efa998da2e60649c7151e6c05eb2a5e06ace8`, merge commit `ff6a494e4cccdb92402e469c733d5be91979ef0a`; protected push Integration run `49773577831` passed.
@@ -266,7 +267,7 @@ This plan records product intent and proposed acceptance criteria. It does not g
 
 ## Source register
 
-Target baseline at this refresh start: `joohwee` canonical `ff6a494e4cccdb92402e469c733d5be91979ef0a`, where PR #66 made v0.4.2 tracked. That baseline draft measured 30,286 bytes and 279 lines. This v0.4.3 correction records the post-merge evidence and does not change product readiness.
+Target baseline at this refresh start: `joohwee` canonical `10a0f6312b10aed964e75deadb5db0729c819419`, where PR #67 made v0.4.3 tracked. That baseline draft measured 31,575 bytes and 279 lines. This v0.4.4 owner-pin correction records the current source revision and does not change product readiness.
 
 Native source paths read at the revisions in the owner audit:
 
