@@ -13,6 +13,7 @@
     "land": "agentic-os land",
     "successor": "agentic-os successor",
     "release:common": "agentic-os release-common",
+    "end": "agentic-os release-common complete-adlc --apply",
     "sync:canonical": "agentic-os canonical-sync",
     "status": "agentic-os status"
   },
